@@ -1,9 +1,14 @@
 <?php
-$id = $_GET['id'];
+   $id = $_GET['id'];
 
-$sql = "DELETE FROM phim WHERE id = '$id'";
+   $sql1 = "DELETE FROM phim_the_loai WHERE phim_id = '$id'";
+   mysqli_query($conn,$sql1);
 
-mysqli_query($conn, $sql);
+   $sql2 = "DELETE FROM phim_dien_vien WHERE phim_id = '$id'";
+   mysqli_query($conn,$sql2);
 
-header("location:index.php?page_layout=phim");
+   $sql = "DELETE FROM phim WHERE id = '$id'";
+   mysqli_query($conn,$sql);
+
+   header("location:index.php?page_layout=phim");
 ?>
