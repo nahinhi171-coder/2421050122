@@ -54,7 +54,7 @@
     ?>
 
     <h1>Cập nhật phim</h1>
-    <form class="khoi" action="index.php?page_layout=capnhatphim&id=<?php echo $id ?>" method="POST">
+    <form class="khoi" action="index.php?page_layout=capnhatphim&id=<?php echo $id ?>" method="POST" enctype="multipart/form-data">
         <div class="i-text">
             <input type="text" name="tenPhim" value="<?php echo $phim['ten_phim'] ?>" id="" placeholder="Tên phim">
         </div>
@@ -109,55 +109,108 @@
         <div class="i-text">
             <input type="text" name="moTa" value="<?php echo $phim['mo_ta'] ?>" id="" placeholder="Mô tả">
         </div>
+        <div class="i-text">
+             <input type="text" name="trailer" value="<?php echo $phim['trailer'] ?>" placeholder="Trailer">
+         </div>
+
+        <div class="i-text">
+              <input type="file" name="fileToUpload" id="fileToUpload">
+         </div>
         <button>Cập nhật</button>
     </form>
 
-    <?php
+    
+<?php
+if (
+    isset($_POST['tenPhim']) &&
+    isset($_POST['quocGia']) &&
+    isset($_POST['theLoai']) &&
+    isset($_POST['daoDien']) &&
+    isset($_POST['nam']) &&
+    isset($_POST['doTuoi']) &&
+    isset($_POST['moTa']) &&
+    isset($_POST['trailer'])
+) {
+    $tenPhim = $_POST['tenPhim'];
+    $quocGia = $_POST['quocGia'];
+    $theLoai = $_POST['theLoai'];
+    $daoDien = $_POST['daoDien'];
+    $nam = $_POST['nam'];
+    $doTuoi = $_POST['doTuoi'];
+    $moTa = $_POST['moTa'];
+    $trailer = $_POST['trailer'];
+
+    // Giữ lại ảnh cũ
+    $poster = $phim['poster'];
+
     if (
-        isset($_POST['tenPhim']) &&
-        isset($_POST['quocGia']) &&
-        isset($_POST['theLoai']) &&
-        isset($_POST['daoDien']) &&
-        isset($_POST['nam']) &&
-        isset($_POST['doTuoi']) &&
-        isset($_POST['moTa'])
+        !empty($tenPhim) &&
+        !empty($quocGia) &&
+        !empty($theLoai) &&
+        !empty($daoDien) &&
+        !empty($nam) &&
+        !empty($doTuoi) &&
+        !empty($moTa) &&
+        !empty($trailer)
     ) {
-        $tenPhim = $_POST['tenPhim'];
-        $quocGia = $_POST['quocGia'];
-        $theLoai = $_POST['theLoai'];
-        $daoDien = $_POST['daoDien'];
-        $nam = $_POST['nam'];
-        $doTuoi = $_POST['doTuoi'];
-        $moTa = $_POST['moTa'];
 
+        // Kiểm tra người dùng có chọn ảnh mới không
         if (
-            !empty($tenPhim) &&
-            !empty($quocGia) &&
-            !empty($theLoai) &&
-            !empty($daoDien) &&
-            !empty($nam) &&
-            !empty($doTuoi) &&
-            !empty($moTa)
+            isset($_FILES['fileToUpload']) &&
+            $_FILES['fileToUpload']['error'] == 0
         ) {
-            $sql = "UPDATE `phim` SET `ten_phim`='$tenPhim', `quoc_gia`='$quocGia', `dao_dien_id`='$daoDien', `nam`='$nam', `do_tuoi`='$doTuoi', `mo_ta`='$moTa' WHERE id = '$id'";
-            $result = mysqli_query($conn, $sql);
-            if ($result) {
-            $sql_ptl = "UPDATE `phim_the_loai` SET `the_loai_id`='$theLoai' WHERE phim_id = '$id'";
-                mysqli_query($conn, $sql_ptl);
+            $target_dir = "upload/";
+            $target_file = $target_dir . basename($_FILES["fileToUpload"]["name"]);
 
-              echo "<script>
-               window.location.href='index.php?page_layout=phim';
-              </script>";
-                exit();
-
+            if (move_uploaded_file($_FILES["fileToUpload"]["tmp_name"], $target_file)) {
+                $poster = $target_file;
             } else {
-                echo 'Cập nhật phim thất bại';
+                echo "Không tải được ảnh lên";
             }
-        } else {
-            echo "<p style='color: red'>Vui lòng nhập đầy đủ thông tin</p>";
         }
+
+        $tenPhim = mysqli_real_escape_string($conn, $tenPhim);
+        $quocGia = mysqli_real_escape_string($conn, $quocGia);
+        $moTa = mysqli_real_escape_string($conn, $moTa);
+        $poster = mysqli_real_escape_string($conn, $poster);
+        $trailer = mysqli_real_escape_string($conn, $trailer);
+
+        $sql = "UPDATE `phim` SET
+        `ten_phim`='$tenPhim',
+        `quoc_gia`='$quocGia',
+        `dao_dien_id`='$daoDien',
+        `nam`='$nam',
+        `do_tuoi`='$doTuoi',
+        `mo_ta`='$moTa',
+        `poster`='$poster',
+        `trailer`='$trailer'
+        WHERE id='$id'";
+
+        $result = mysqli_query($conn, $sql);
+
+        if ($result) {
+
+            $sql_ptl = "UPDATE `phim_the_loai`
+            SET `the_loai_id`='$theLoai'
+            WHERE phim_id='$id'";
+
+            mysqli_query($conn, $sql_ptl);
+
+            echo "<script>
+                window.location.href='index.php?page_layout=phim';
+            </script>";
+            exit();
+
+        } else {
+            echo "Cập nhật phim thất bại";
+        }
+
+    } else {
+        echo "<p style='color:red'>Vui lòng nhập đầy đủ thông tin</p>";
     }
-    ?>
+}
+?>
+
 </body>
 
 </html>

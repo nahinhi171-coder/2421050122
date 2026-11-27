@@ -51,8 +51,6 @@
         ON tl.id = ptl.the_loai_id";
 
 $result = mysqli_query($conn, $sql);
-
-$result = mysqli_query($conn,$sql);
     ?>
     <table>
         <tr>
@@ -72,22 +70,27 @@ $result = mysqli_query($conn,$sql);
 while($row = mysqli_fetch_assoc($result))
 {
 ?>
+
 <tr>
     <td><?php echo $row['phim_id']; ?></td>
     <td><?php echo $row['ten_phim']; ?></td>
     <td><?php echo $row['quoc_gia']; ?></td>
-    <td><?php  echo $row['ten_dao_dien'];; ?></td>
+    <td><?php echo $row['ten_dao_dien']; ?></td>
     <td><?php echo $row['nam']; ?></td>
     <td><?php echo $row['do_tuoi']; ?></td>
     <td><?php echo $row['mo_ta']; ?></td>
     <td><?php echo $row['ten_the_loai']; ?></td>
     <td><?php echo $row['trailer']; ?></td>
-    <td><?php echo $row['poster']; ?></td>
     <td>
-        <a class="capnhat" href="index.php?page_layout=capnhatphim&id=<?php echo $row['phim_id']; ?>"> Cập Nhật</a>
-        <a class="xoa" href="index.php?page_layout=xoaphim&id=<?php echo $row['phim_id']; ?>"> Xóa</a>
+        <img src="<?php echo $row['poster']; ?>" width="100">
+    </td>
+    <td>
+        <a class="capnhat" href="index.php?page_layout=capnhatphim&id=<?php echo $row['phim_id']; ?>">Cập Nhật</a>
+
+        <a class="xoa" href="index.php?page_layout=xoaphim&id=<?php echo $row['phim_id']; ?>">Xóa</a>
     </td>
 </tr>
+
 <?php
 }
 ?>
