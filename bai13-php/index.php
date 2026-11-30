@@ -29,7 +29,7 @@
     <header>
         <nav>
           <ul>
-            <li> <a href="index.php?page_layout=trangchu">Trang chủ</a></li>
+            <li> <a href="trangchu.php">Trang chủ</a></li>
             <li> <a href="index.php?page_layout=taikhoan">Tài khoản</a></li>
             <li> <a href="index.php?page_layout=danhmuc">Thể loại</a></li>
             <li> <a href="index.php?page_layout=phim">Phim</a></li>
@@ -55,16 +55,16 @@
                 case 'themphim':
                     include 'themphim.php';
                     break;
-                    case 'capnhatphim':
+                 case 'capnhatphim':
                     include 'capnhatphim.php';
                     break;
-                    case 'xoaphim':
+                case 'xoaphim':
                     include 'xoaphim.php';
                     break;
                 case 'themtaikhoan':
                     include 'themtaikhoan.php';
                     break;
-                  case 'capnhattaikhoan':
+                case 'capnhattaikhoan':
                    include 'capnhattaikhoan.php';
                     break;
                 case 'xoataikhoan':
@@ -73,24 +73,24 @@
                 case 'xoadanhmuc':
                     include 'xoadanhmuc.php';
                     break;        
-                  case 'themdanhmuc':
-                include 'themdanhmuc.php';
-                break;
+                case 'themdanhmuc':
+                    include 'themdanhmuc.php';
+                    break;
             case 'capnhatdanhmuc':
-                include 'capnhatdanhmuc.php';
-                break;
+                    include 'capnhatdanhmuc.php';
+                    break;
              case 'daodien':
-                include 'daodien.php';
-                break;
+                    include 'daodien.php';
+                    break;
             case 'xoadaodien':
-                 include 'xoadaodien.php';
-                 break;        
+                    include 'xoadaodien.php';
+                    break;        
            case 'themdaodien':
-                include 'themdaodien.php';
-                break;
+                    include 'themdaodien.php';
+                     break;
             case 'capnhatdaodien':
-                include 'capnhatdaodien.php';
-                break;
+                    include 'capnhatdaodien.php';
+                    break;
             }
         }
         ?>

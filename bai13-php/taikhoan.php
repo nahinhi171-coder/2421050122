@@ -13,7 +13,7 @@
         }
         .btn-add{
             background-color: green;
-            padding 10px;
+            padding: 10px;
         }
         .capnhat{
             padding: 2px;

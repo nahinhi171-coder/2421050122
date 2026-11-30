@@ -1,0 +1,3 @@
+function chonPhim(phimId){
+            
+}
