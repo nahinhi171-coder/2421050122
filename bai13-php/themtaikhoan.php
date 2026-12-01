@@ -91,6 +91,7 @@
             ) 
             {
                 // người dùng nhập đủ thông tin
+                include 'connect.php';
                 $sql = "INSERT INTO `nguoidung`
                 (`Ten_dang_nhap`, `Mat_khau`, `email`, `Ho_ten`, `NGAY_SINH`, `So_dien_thoai`, `Gioi_tinh`)
                 VALUES ('$Ten_dang_nhap', '$Mat_khau', '$email', '$Ho_ten', '$NGAY_SINH', '$So_dien_thoai', '$Gioi_tinh')";

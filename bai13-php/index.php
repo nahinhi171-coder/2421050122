@@ -20,11 +20,11 @@
 </head>
 <body>
     <?php
+    include 'connect.php';
     session_start();
-    if(!isset($SESSION['dangnhap']) && isset($_POST['thanhcong'])){
+    if(!isset($_SESSION['dangnhap']) && isset($_POST['thanhcong'])){
         header('Location: dangnhap.php');
     }
-    include 'connect.php';
     ?>
     <header>
         <nav>

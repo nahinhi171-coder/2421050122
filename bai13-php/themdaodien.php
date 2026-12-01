@@ -60,6 +60,7 @@
             !empty($ngay_sinh)
                 ){
                 //người dùng nhập đủ thông tin
+                include 'connect.php';
                 $sql="INSERT INTO `dao_dien`(`id`,`ho_ten`,`ngay_sinh`) VALUES ('$id','$ho_ten','$ngay_sinh') ";
               
                 $result=mysqli_query($conn,$sql);

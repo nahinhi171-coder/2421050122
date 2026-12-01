@@ -33,6 +33,7 @@
     <h1> Tài khoản </h1>
     <a class="btn-add" href = "index.php?page_layout=themtaikhoan">Thêm tài khoản</a>
     <?php
+   include 'connect.php';
    $sql = "select * from nguoidung";
    $result = mysqli_query($conn,$sql);
    ?>

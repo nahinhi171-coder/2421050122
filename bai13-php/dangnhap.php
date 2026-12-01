@@ -51,7 +51,7 @@
         if(isset($_POST['Ten_dang_nhap']) && isset($_POST['Mat_khau'])){
            $Ten_dang_nhap = $_POST['Ten_dang_nhap'];
            $Mat_khau = $_POST['Mat_khau'];
-           $sql = "SELECT * from nguoi_dung where ten_dang_nhap = '$Ten_dang_nhap' and mat_khau = '$Mat_khau'";
+           $sql = "SELECT * from nguoidung where Ten_dang_nhap = '$Ten_dang_nhap' and Mat_khau = '$Mat_khau'";
 
            $result = mysqli_query($conn,$sql);
            if(mysqli_num_rows($result) > 0){

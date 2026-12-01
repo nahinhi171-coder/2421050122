@@ -1,4 +1,5 @@
 <?php
+        include 'connect.php';
         // echo $_POST['tenPhim'];
         // echo $_POST['quocGia'];
         // echo $_POST['theLoai'];

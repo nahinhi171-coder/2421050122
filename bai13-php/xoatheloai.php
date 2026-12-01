@@ -1,7 +1,8 @@
 
 <?php
+   include 'connect.php';
    $id = $_GET['id'];
-   $sql = "DELETE FROM `theloai` where id= '$id'";
+   $sql = "DELETE FROM `the_loai` where id= '$id'";
    mysqli_query($conn,$sql);
-   header("location:index.php?page_layout=taikhoan");
+   header("location:index.php?page_layout=danhmuc");
 ?>

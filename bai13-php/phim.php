@@ -30,7 +30,8 @@
     <h1>Phim</h1>
     <a class="lkp" href="index.php?page_layout=themphim">Thêm Phim</a>
     <?php
-   
+        include 'connect.php';
+
          $sql = "SELECT 
          p.id AS phim_id,
          p.ten_phim,

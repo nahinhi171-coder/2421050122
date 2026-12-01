@@ -1,4 +1,5 @@
 <?php
+   include 'connect.php';
    $id = $_GET['id'];
 
    $sql1 = "DELETE FROM phim_the_loai WHERE phim_id = '$id'";

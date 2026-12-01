@@ -5,11 +5,61 @@ $sql_lst = "SELECT * FROM phim ORDER BY id DESC LIMIT 1";
 $result_lst = mysqli_query($conn, $sql_lst);
 $result_lst = mysqli_fetch_assoc($result_lst);
 
-$sql = "SELECT * FROM phim ORDER BY id asc";
+
+$sql_all = "SELECT * FROM phim ORDER BY id ASC";
+$result_all = mysqli_query($conn, $sql_all);
+$danhSachPhim = [];
+while ($row_all = mysqli_fetch_assoc($result_all)) {
+    $danhSachPhim[] = $row_all;
+}
+
+// Lấy ngẫu nhiên 5 phim cho mục "Có thể bạn chưa xem"
+$sql = "SELECT * FROM phim ORDER BY RAND() LIMIT 5";
 $result = mysqli_query($conn, $sql);
+
+// Lấy danh sách Phim hài hước
+$sql_hai = "SELECT p.* FROM phim p 
+            INNER JOIN phim_the_loai ptl ON p.id = ptl.phim_id 
+            INNER JOIN the_loai tl ON ptl.the_loai_id = tl.id 
+            WHERE tl.ten_the_loai LIKE '%hài%' 
+            ORDER BY p.id ASC";
+$result_hai = mysqli_query($conn, $sql_hai);
+
+// Lấy danh sách Phim hoạt hình
+$sql_hoat_hinh = "SELECT p.* FROM phim p 
+                  INNER JOIN phim_the_loai ptl ON p.id = ptl.phim_id 
+                  INNER JOIN the_loai tl ON ptl.the_loai_id = tl.id 
+                  WHERE tl.ten_the_loai LIKE '%hoạt hình%' 
+                  ORDER BY p.id ASC";
+$result_hoat_hinh = mysqli_query($conn, $sql_hoat_hinh);
+
+// Lấy danh sách Phim tình cảm
+$sql_tinh_cam = "SELECT p.* FROM phim p 
+                 INNER JOIN phim_the_loai ptl ON p.id = ptl.phim_id 
+                 INNER JOIN the_loai tl ON ptl.the_loai_id = tl.id 
+                 WHERE tl.ten_the_loai LIKE '%tình cảm%' 
+                 ORDER BY p.id ASC";
+$result_tinh_cam = mysqli_query($conn, $sql_tinh_cam);
+
+// Lấy danh sách Phim hành động
+$sql_hanh_dong = "SELECT p.* FROM phim p 
+                  INNER JOIN phim_the_loai ptl ON p.id = ptl.phim_id 
+                  INNER JOIN the_loai tl ON ptl.the_loai_id = tl.id 
+                  WHERE tl.ten_the_loai LIKE '%hành động%' 
+                  ORDER BY p.id ASC";
+$result_hanh_dong = mysqli_query($conn, $sql_hanh_dong);
+
+// Lấy danh sách Phim kinh dị
+$sql_kinh_di = "SELECT p.* FROM phim p 
+                INNER JOIN phim_the_loai ptl ON p.id = ptl.phim_id 
+                INNER JOIN the_loai tl ON ptl.the_loai_id = tl.id 
+                WHERE tl.ten_the_loai LIKE '%kinh dị%' 
+                ORDER BY p.id ASC";
+$result_kinh_di = mysqli_query($conn, $sql_kinh_di);
 ?>
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -57,9 +107,9 @@ $result = mysqli_query($conn, $sql);
             <h1 id="tenPhimTrailer" class="ten">Yêu em</h1>
         </div>
 
-        <!-- Đã sửa lại đúng class danh-sach-the-loai -->
         <div class="danh-sach-the-loai">
             <!-- Danh sách 1: Lấy động từ Database -->
+            <!-- Danh sách 1: Lấy 5 phim từ Database -->
             <div class="the-loai">
                 <div class="ten-the-loai">
                     <h2>Có thể bạn chưa xem</h2>
@@ -67,9 +117,7 @@ $result = mysqli_query($conn, $sql);
                 <div class="danh-sach-phim">
                     <div class="phim">
                         <?php
-                        $danhSachPhim = [];
                         while ($row = mysqli_fetch_assoc($result)) {
-                            $danhSachPhim[] = $row;
                         ?>
                             <img class="phim-poster"
                                 src="<?php echo htmlspecialchars($row['poster']); ?>"
@@ -81,87 +129,112 @@ $result = mysqli_query($conn, $sql);
                     </div>
                 </div>
             </div>
+            </div>
 
-            <!-- Danh sách 2 -->
+            <!-- Danh sách 2: Phim hài hước (Lấy động từ Database) -->
             <div class="the-loai">
                 <div class="ten-the-loai">
                     <h2>Phim hài hước</h2>
                 </div>
                 <div class="danh-sach-phim">
                     <div class="phim">
-                        <img src="netflix/BỐ GIÀ.jpg" alt="Bố Già" class="phim-poster" onclick="chonPhim(30)">
-                        <img src="netflix/CẬU ÚT CẬU CON CÚC.jpg" alt="Cậu Út Cậu Con Cúc" class="phim-poster" onclick="chonPhim(7)">
-                        <img src="netflix/CHUYẾN XE BÁ ĐẠO.jpg" alt="Chuyến Xe Bá Đạo" class="phim-poster" onclick="chonPhim(8)">
-                        <img src="netflix/HẺM CỤT.jpg" alt="Hẻm Cụt" class="phim-poster" onclick="chonPhim(9)">
-                        <img src="netflix/Những kẻ lừa đảo siêu đẳng.jpg" alt="Những Kẻ Lừa Đảo Siêu Đẳng" class="phim-poster" onclick="chonPhim(10)">
+                        <?php
+                        while ($row_hai = mysqli_fetch_assoc($result_hai)) {
+                        ?>
+                            <img class="phim-poster"
+                                src="<?php echo htmlspecialchars($row_hai['poster']); ?>"
+                                alt="<?php echo htmlspecialchars($row_hai['ten_phim']); ?>"
+                                onclick="chonPhim(<?php echo $row_hai['id']; ?>)">
+                        <?php
+                        }
+                        ?>
                     </div>
                 </div>
             </div>
 
-            <!-- Danh sách 3 -->
+            <!-- Danh sách 3: Hoạt hình (Lấy động từ Database) -->
             <div class="the-loai">
                 <div class="ten-the-loai">
                     <h2>Hoạt hình</h2>
                 </div>
                 <div class="danh-sach-phim">
                     <div class="phim">
-                        <img src="netflix/CÔNG CHÚA ORI.jpg" alt="Công Chúa Ori" class="phim-poster" onclick="chonPhim(33)">
-                        <img src="netflix/Shin - Cậu Bé Bút Chì-hoathinh.jpg" alt="Shin - Cậu Bé Bút Chì" class="phim-poster" onclick="chonPhim(32)">
-                        <img src="netflix/doremon.jpg" alt="Doremon" class="phim-poster" onclick="chonPhim(29)">
-                        <img src="netflix/Những Chú Cừu Thông Minh.jpg" alt="Những Chú Cừu Thông Minh" class="phim-poster" onclick="chonPhim(14)">
-                        <img src="netflix/Xin Chào Jadoo.jpg" alt="Xin Chào Jadoo" class="phim-poster" onclick="chonPhim(15)">
+                        <?php
+                        while ($row_hh = mysqli_fetch_assoc($result_hoat_hinh)) {
+                        ?>
+                            <img class="phim-poster"
+                                src="<?php echo htmlspecialchars($row_hh['poster']); ?>"
+                                alt="<?php echo htmlspecialchars($row_hh['ten_phim']); ?>"
+                                onclick="chonPhim(<?php echo $row_hh['id']; ?>)">
+                        <?php
+                        }
+                        ?>
                     </div>
                 </div>
             </div>
 
-            <!-- Danh sách 4 -->
+            <!-- Danh sách 4: Phim tình cảm -->
             <div class="the-loai">
                 <div class="ten-the-loai">
                     <h2>Phim tình cảm</h2>
                 </div>
                 <div class="danh-sach-phim">
                     <div class="phim">
-                        <img src="netflix/mai.jpg" alt="Mai" class="phim-poster" onclick="chonPhim(16)">
-                        <img src="netflix/total dhamaal.jpg" alt="Total Dhamaal" class="phim-poster" onclick="chonPhim(34)">
-                        <img src="netflix/xóm trọ 3d.jpg" alt="Xóm Trọ 3D" class="phim-poster" onclick="chonPhim(18)">
-                        <img src="netflix/TRÁI TIM CỦA THIÊN THẦN.jpg" alt="Trái Tim Của Thiên Thần" class="phim-poster" onclick="chonPhim(19)">
-                        <img src="netflix/Yêu Em.jpg" alt="Yêu Em" class="phim-poster" onclick="chonPhim(35)">
+                        <?php
+                        while ($row_tc = mysqli_fetch_assoc($result_tinh_cam)) {
+                        ?>
+                            <img class="phim-poster"
+                                src="<?php echo htmlspecialchars($row_tc['poster']); ?>"
+                                alt="<?php echo htmlspecialchars($row_tc['ten_phim']); ?>"
+                                onclick="chonPhim(<?php echo $row_tc['id']; ?>)">
+                        <?php
+                        }
+                        ?>
                     </div>
                 </div>
             </div>
 
-            <!-- Danh sách 5 -->
+            <!-- Danh sách 5: Phim hành động -->
             <div class="the-loai">
                 <div class="ten-the-loai">
                     <h2>Phim hành động</h2>
                 </div>
                 <div class="danh-sach-phim">
                     <div class="phim">
-                        <img src="netflix/BA ĐƯỜNG LUÂN HỒI.jpg" alt="Ba Đường Luân Hồi" class="phim-poster" onclick="chonPhim(21)">
-                        <img src="netflix/CHỊ ĐẠI RA TÙ.jpg" alt="Chị Đại Ra Tù" class="phim-poster" onclick="chonPhim(22)">
-                        <img src="netflix/CHIẾN ĐỘI MỸ NHÂN NGƯ.jpg" alt="Chiến Đội Mỹ Nhân Ngư" class="phim-poster" onclick="chonPhim(23)">
-                        <img src="netflix/Hồ Sơ Nam Bộ.jpg" alt="Hồ Sơ Nam Bộ" class="phim-poster" onclick="chonPhim(24)">
-                        <img src="netflix/HOÀNG ĐẾ TRONG TÙ.jpg" alt="Hoàng Đế Trong Tù" class="phim-poster" onclick="chonPhim(25)">
+                        <?php
+                        while ($row_hd = mysqli_fetch_assoc($result_hanh_dong)) {
+                        ?>
+                            <img class="phim-poster"
+                                src="<?php echo htmlspecialchars($row_hd['poster']); ?>"
+                                alt="<?php echo htmlspecialchars($row_hd['ten_phim']); ?>"
+                                onclick="chonPhim(<?php echo $row_hd['id']; ?>)">
+                        <?php
+                        }
+                        ?>
                     </div>
                 </div>
             </div>
 
-            <!-- Danh sách 6 -->
+            <!-- Danh sách 6: Phim kinh dị -->
             <div class="the-loai">
                 <div class="ten-the-loai">
                     <h2>Phim kinh dị</h2>
                 </div>
                 <div class="danh-sach-phim">
                     <div class="phim">
-                        <img src="netflix/SIÊU BÃO-kinhdi.jpg" alt="Siêu Bão" class="phim-poster" onclick="chonPhim(26)">
-                        <img src="netflix/CÁ MẬP CẠN-kinhdi.jpg" alt="Cá Mập Cạn" class="phim-poster" onclick="chonPhim(27)">
-                        <img src="netflix/NGÔI ĐỀN MA QUÁI.jpg" alt="Ngôi Đền Ma Quái" class="phim-poster" onclick="chonPhim(28)">
-                        <img src="netflix/Đoạt Hồn-kinhdi.jpg" alt="Đoạt Hồn" class="phim-poster" onclick="chonPhim(29)">
-                        <img src="netflix/TỬ ĐỊA AMAZON-kinhdi.jpg" alt="Tử Địa Amazon" class="phim-poster" onclick="chonPhim(30)">
+                        <?php
+                        while ($row_kd = mysqli_fetch_assoc($result_kinh_di)) {
+                        ?>
+                            <img class="phim-poster"
+                                src="<?php echo htmlspecialchars($row_kd['poster']); ?>"
+                                alt="<?php echo htmlspecialchars($row_kd['ten_phim']); ?>"
+                                onclick="chonPhim(<?php echo $row_kd['id']; ?>)">
+                        <?php
+                        }
+                        ?>
                     </div>
                 </div>
             </div>
-
             <!-- Danh sách 7 -->
             <div class="">
                 <div class="">

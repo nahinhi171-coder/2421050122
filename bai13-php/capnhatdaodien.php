@@ -32,6 +32,7 @@
 </head>
 <body>
     <?php
+    include 'connect.php';
     $id = $_GET['id'];
     $sql ="select * from dao_dien where id= '$id'";
     $result = mysqli_query($conn,$sql);
@@ -39,9 +40,9 @@
     
     
     ?>
-    <form action="" method="POST">
+    <form action="index.php?page_layout=capnhatdaodien&id=<?php echo $id ?>" method="POST">
         <h1> Cập nhật Đạo diễn</h1>
-        <div class="khoi"action="index.php?page_layout=capnhatdaodien<?php echo $id?>"method="POST">
+        <div class="khoi">
            <input type="text" name="id"value="<?php echo $dao_dien['id']; ?>"placeholder="id">
         </div>
         
@@ -68,7 +69,7 @@
                 !empty($ngay_sinh) 
             ){
                 //người dùng nhập đủ thông tin
-               $sql = $sql = "UPDATE `dao_dien` SET
+               $sql = "UPDATE `dao_dien` SET
                 id = '$id',
                 ho_ten = '$ho_ten',
                ngay_sinh = '$ngay_sinh'

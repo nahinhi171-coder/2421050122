@@ -30,6 +30,7 @@
     <h1>Thể loại</h1>
     <a class="btn-add" href="index.php?page_layout=themdanhmuc">Thêm Thể Loại</a>
     <?php
+     include 'connect.php';
      $sql = "SELECT * FROM the_loai ";
      $result = mysqli_query($conn,$sql);
      ?>

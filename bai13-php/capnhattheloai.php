@@ -31,15 +31,16 @@
 </head>
 <body>
     <?php
+    include 'connect.php';
     $id=$_GET['id'];
     $sql="select * from the_loai where id='$id'";
     $result = mysqli_query($conn,$sql);
     $theloai = mysqli_fetch_assoc($result);
     ?>
     <h1>Cập nhật phim</h1>
-    <form class="khoi" action="index.php?page_layout=capnhattaikhoan&id=<?php echo $id ?>" method="POST">
+    <form class="khoi" action="index.php?page_layout=capnhattheloai&id=<?php echo $id ?>" method="POST">
         <div class="i-text">
-            <input type="text" name="tenTheLoai" value="<?php echo $phim['ten_the_loai']?>" id="" placeholder="Tên Thể Loại">
+            <input type="text" name="tenTheLoai" value="<?php echo $theloai['ten_the_loai']?>" id="" placeholder="Tên Thể Loại">
         </div>
         <button>Cập Nhật</button>
     </form>
@@ -49,10 +50,10 @@
            )
         {
             $tentheloai = $_POST['tenTheLoai'];
-            if(!empty($tenTheLoai) 
+            if(!empty($tentheloai) 
                 ){
                 //người dùng nhập đủ thông tin
-                $sql="UPDATE `the_loai` SET =`ten_the_loai`='$tenTheLoai'
+                $sql="UPDATE `the_loai` SET `ten_the_loai`='$tentheloai'
                  WHERE id ='$id'";
                 $result=mysqli_query($conn,$sql);
                 if($result){

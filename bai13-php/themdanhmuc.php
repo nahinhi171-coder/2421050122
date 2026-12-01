@@ -48,6 +48,7 @@
             if(!empty($tenTheLoai) 
                 ){
                 //người dùng nhập đủ thông tin
+                include 'connect.php';
                 $sql="INSERT INTO `the_loai`(`ten_the_loai`) VALUES ('$tenTheLoai') ";
               
                 $result=mysqli_query($conn,$sql);

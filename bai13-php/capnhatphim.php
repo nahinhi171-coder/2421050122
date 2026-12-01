@@ -101,7 +101,7 @@
             </select>
         </div>
         <div class="i-text">
-            <input type="datetime-local" name="nam" value="<?php echo $phim['nam'] ?>" id="" placeholder="Năm">
+            <input type="number" name="nam" value="<?php echo $phim['nam'] ?>" id="" placeholder="Năm">
         </div>
         <div class="i-text">
             <input type="number" name="doTuoi" value="<?php echo $phim['do_tuoi'] ?>" id="" placeholder="Độ tuổi">
