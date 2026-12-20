@@ -52,6 +52,9 @@
         ON tl.id = ptl.the_loai_id";
 
 $result = mysqli_query($conn, $sql);
+//$conn: Kết nối database.
+//$sql: Câu truy vấn SQL.
+//$result: Lưu kết quả trả về.
     ?>
     <table>
         <tr>

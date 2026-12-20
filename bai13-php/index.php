@@ -30,10 +30,11 @@
         <nav>
           <ul>
             <li> <a href="trangchu.php">Trang chủ</a></li>
-            <li> <a href="index.php?page_layout=taikhoan">Tài khoản</a></li>
-            <li> <a href="index.php?page_layout=danhmuc">Thể loại</a></li>
-            <li> <a href="index.php?page_layout=phim">Phim</a></li>
-             <li> <a href="index.php?page_layout=daodien">Đạo diễn</a></li>
+            <li> <a href="index.php?page_layout=taikhoan">taikhoan</a></li>
+            <li> <a href="index.php?page_layout=danhmuc">danhmuc </a></li>
+            <li> <a href="index.php?page_layout=phim">phim </a></li>
+             <li> <a href="index.php?page_layout=daodien">Đạo diễn </a></li>
+             <li> <a href="index.php?page_layout=dangxuat">Đăng xuất</a></li>
           </ul>
         </nav>
         <?php
@@ -90,6 +91,11 @@
                      break;
             case 'capnhatdaodien':
                     include 'capnhatdaodien.php';
+                    break;
+            
+             case ' dangxuat ':
+                    sesion_destroy();
+                    hearder('locaition:dangnhap.php');
                     break;
             }
         }

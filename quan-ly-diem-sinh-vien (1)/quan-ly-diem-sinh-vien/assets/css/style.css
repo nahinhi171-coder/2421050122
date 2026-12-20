@@ -1,0 +1,188 @@
+/* ===== Bố cục chung ===== */
+body {
+    background: #f4f6f9;
+    font-size: 15px;
+}
+
+.wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== Menu bên trái ===== */
+.sidebar {
+    width: 240px;
+    background: #1e293b;
+    flex-shrink: 0;
+    padding-bottom: 20px;
+}
+
+.sidebar-logo {
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 18px 20px;
+    border-bottom: 1px solid #334155;
+    margin-bottom: 10px;
+}
+
+.sidebar-logo i {
+    color: #38bdf8;
+}
+
+.sidebar-title {
+    color: #64748b;
+    font-size: 12px;
+    text-transform: uppercase;
+    padding: 14px 20px 6px;
+}
+
+.sidebar a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-left: 3px solid transparent;
+}
+
+.sidebar a i {
+    margin-right: 8px;
+}
+
+.sidebar a:hover {
+    background: #334155;
+    color: #fff;
+}
+
+.sidebar a.active {
+    background: #0f172a;
+    color: #fff;
+    border-left-color: #38bdf8;
+}
+
+/* ===== Phần nội dung ===== */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.topbar {
+    background: #fff;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.content {
+    padding: 24px;
+    flex: 1;
+}
+
+.footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    padding: 14px;
+}
+
+/* ===== Thẻ (card) ===== */
+.card {
+    border: none;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+    background: #fff;
+    font-weight: 600;
+}
+
+/* Ô thống kê ở trang chủ */
+.stat-box {
+    border-radius: 8px;
+    padding: 18px;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-box .so {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.stat-box i {
+    font-size: 40px;
+    opacity: 0.5;
+}
+
+.bg-xanh { background: #0ea5e9; }
+.bg-la { background: #22c55e; }
+.bg-cam { background: #f59e0b; }
+.bg-tim { background: #8b5cf6; }
+
+/* ===== Bảng ===== */
+.table th {
+    background: #f1f5f9;
+    white-space: nowrap;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* Ô nhập điểm */
+.o-diem {
+    width: 80px;
+    text-align: center;
+}
+
+/* ===== Trang đăng nhập ===== */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1e293b, #0ea5e9);
+}
+
+.login-box {
+    width: 380px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 32px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.login-box .logo {
+    font-size: 50px;
+    color: #0ea5e9;
+    text-align: center;
+}
+
+/* ===== Khi in trang ===== */
+@media print {
+    .sidebar, .topbar, .footer, .no-print, .btn {
+        display: none !important;
+    }
+    .content {
+        padding: 0;
+    }
+    .card {
+        box-shadow: none;
+    }
+}
+
+/* ===== Màn hình nhỏ ===== */
+@media (max-width: 768px) {
+    .wrapper {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+    }
+}

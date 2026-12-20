@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang chủ</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: black;
+            background-color: white;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 10px;
+            background-color: antiquewhite;
+            border: 1px solid red;
+        }
+
+        .logo {
+            width: 80px;
+        }
+
+        .logo img {
+            width: 100%;
+            display: block;
+            border-radius: 5px;
+        }
+
+        .menu ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            color: red;
+        }
+
+        .nut {
+            margin-left: auto;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 10px;
+            background-color: aqua;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* ===== MAIN ===== */
+        .main {
+            margin: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: antiquewhite;
+            border: 1px solid red;
+        }
+
+        /* Mỗi khối là một khung riêng */
+        .khoi {
+            margin-bottom: 20px;
+            padding: 10px 20px 20px;
+            border-radius: 10px;
+            background-color: white;
+            border: 1px solid red;
+        }
+
+        
+
+        /* Một hàng: các thẻ nằm ngang, chia đều chiều rộng */
+        .hang {
+            display: flex;
+            gap: 20px;
+        }
+
+        .the {
+            flex: 1;
+        }
+
+        .the img {
+            width: 100%;
+            height: 150px;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .the p {
+            text-align: center;
+            margin: 8px 0 0;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin: 10px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            background-color: antiquewhite;
+            border: 1px solid red;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="tre em.jpg" alt="logo">
+        </div>
+
+        <nav class="menu">
+            <ul>
+                <li><a href="#">KHÁM PHÁ</a></li>
+                <li><a href="#">DANH MỤC</a></li>
+                <li><a href="#">SẢN PHẨM</a></li>
+                <li><a href="#">HỖ TRỢ</a></li>
+            </ul>
+        </nav>
+
+        <button type="submit" class="nut">NÚT CTA</button>
+    </header>
+
+    <main class="main">
+        <section class="khoi">
+            <h2>TIÊU ĐỀ TRANG / BỘ SƯU TẬP</h2>
+            <div class="hang">
+                <div class="the">
+                    <img src="../anh/doremon.jpg" alt="Doremon">
+                 
+                </div>
+                <div class="the">
+                    <img src="../anh/CÔNG CHÚA ORI.jpg" alt="Công chúa Ori">
+                  
+                </div>
+                <div class="the">
+                    <img src="../anh/banner.jpg" alt="Banner">
+                    
+                </div>
+                <div class="the">
+                    <img src="../anh/CÔNG CHÚA ORI.jpg" alt="Công chúa Ori">
+                   
+                </div>
+                <div class="the">
+                    <img src="../anh/mai.jpg" alt="Mai">
+                   
+                </div>
+            </div>
+        </section>
+
+        <!-- KHỐI 2: THÔNG TIN CHI TIẾT (4 mục) -->
+        <section class="khoi">
+            <h2>THÔNG TIN CHI TIẾT</h2>
+            <div class="hang">
+                <div class="the">
+                    <img src="../anh/banner.jpg" alt="Nội dung 1">
+                    <p>NỘI DUNG 1</p>
+                </div>
+                <div class="the">
+                    <img src="../anh/doremon.jpg" alt="Hình ảnh 2">
+                    <p>HÌNH ẢNH 2</p>
+                </div>
+                <div class="the">
+                    <img src="../anh/mai.jpg" alt="Tiêu đề 3">
+                    <p>TIÊU ĐỀ 3</p>
+                </div>
+                <div class="the">
+                    <img src="../anh/doremon.jpg" alt="Nội dung 4">
+                    <p>NỘI DUNG 4</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>FOOTER: THÔNG TIN LIÊN HỆ · LIÊN KẾT · BẢN QUYỀN</p>
+    </footer>
+</body>
+</html>

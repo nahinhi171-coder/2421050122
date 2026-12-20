@@ -80,7 +80,7 @@ header{
 .danh-sach-nhan-vat{
     display:flex;
     justify-content: space-between;
-    gap:2px;
+    gap:0.5px;
 }
 .nhan-vat{
     width:200px;

@@ -57,7 +57,8 @@
         $tenTheLoai = $_POST['tenTheLoai'];
         if (!empty($tenTheLoai)) {
             $sql = "UPDATE `the_loai` SET `ten_the_loai`='$tenTheLoai' WHERE id = '$id'";
-            $result = mysqli_query($conn, $sql);
+            $result = mysqli_query($conn, $sql);//gủi câu lệnh sql tới biến kết nối conn và câu lệnh sql thưuucj hiện trên
+                                                  //trả kết quả true nếu chạy thành conng fale nếu nỗi đc gnas vào bieens result
             if ($result) {
                 header('Location: index.php?page_layout=danhmuc');
             } else {

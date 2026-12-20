@@ -1,0 +1,129 @@
+.khoi{
+            border:1px solid black;
+            border-radius:10px;
+            width:250px;
+            margin:20vh auto;
+            background-color:white;
+            display: flex;
+        }
+        input{
+            padding:5px 0;
+            margin:10px 0;
+        }
+        form{
+            padding:10px;
+        }
+        h1{
+            margin:5px 0;
+        }
+       .phong{
+        background-color:rgb(37, 98, 219);
+       }
+       .logo {
+            font-size: 50px;
+            color: #0ea5e9;
+            text-align: center;
+        }
+        .input-group {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    margin: 10px 0;
+    box-sizing: border-box;
+}
+
+.input-group .input-group-text {
+    width: 45px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.input-group .ô {
+    flex: 1 1 0%;
+    width: 1%;
+    min-width: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+.nhan{
+    text-align: left;
+    margin: 10px 0 5px 0;
+    font-weight: 500;
+}
+
+.lien-ket{
+    text-decoration:none;
+    color:white;
+}
+.danh-sach-muc{
+    list-style: none;
+    display:flex;
+    gap:20px;
+    padding:10px;
+    margin:0;
+}
+.thong-tin{
+    color: white;
+    background-color: #198754;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-left: 10px;
+}
+.danh-muc{
+    background-color:rgb(22, 139, 212);
+    width:100%;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+}
+table{
+    width:100%;
+}
+tr,th,td{
+     border:1px solid black;
+}
+.btn-add{
+    padding:5px;
+    background-color:rgb(22, 139, 212);
+    margin-bottom:15px;
+    display: inline-block;
+    text-decoration:none;
+    color:white;
+    border-radius:10px;
+}
+
+.capnhat{
+    background-color:rgb(22, 139, 212);
+    color:white;
+}
+.xoa{
+    background-color:red;
+}
+.stat-box {
+    border-radius: 8px;
+    margin:20px;
+    padding: 18px;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-box .so {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.stat-box i {
+    font-size: 40px;
+    opacity: 0.5;
+}
+
+.bg-xanh { background: #0ea5e9; }
+.bg-la { background: #22c55e; }
+.bg-cam { background: #f59e0b; }
+.bg-tim { background: #8b5cf6; }

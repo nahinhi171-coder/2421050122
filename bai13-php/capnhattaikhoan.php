@@ -12,7 +12,7 @@
             width: 500px;
             margin: 30vh auto;
             background-color: yellow;
-            padding: 10px;
+            padding: 10px; 
             text-align: center;
         }
 

@@ -109,7 +109,6 @@ $result_kinh_di = mysqli_query($conn, $sql_kinh_di);
 
         <div class="danh-sach-the-loai">
             <!-- Danh sách 1: Lấy động từ Database -->
-            <!-- Danh sách 1: Lấy 5 phim từ Database -->
             <div class="the-loai">
                 <div class="ten-the-loai">
                     <h2>Có thể bạn chưa xem</h2>
