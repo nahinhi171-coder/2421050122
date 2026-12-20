@@ -15,7 +15,8 @@
                    gv.ho_ten AS ten_gv
             FROM tai_khoan tk
             LEFT JOIN sinh_vien sv ON tk.sinh_vien_id = sv.id
-            LEFT JOIN giang_vien gv ON tk.giang_vien_id = gv.id";
+            LEFT JOIN giang_vien gv ON tk.giang_vien_id = gv.id
+            ORDER BY tk.id ASC";
      $result = mysqli_query($conn,$sql);
      ?>
     

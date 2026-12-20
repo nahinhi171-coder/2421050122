@@ -61,7 +61,7 @@ $ds_khoa = mysqli_query($conn, "SELECT * FROM khoa");
         </div>
 
         <div class="i-text">
-            <input type="text" name="khoahoc" placeholder="Khóa Học (VD: K69)">
+            <input type="text" name="khoahoc" placeholder="Khóa Học ">
         </div>
 
         <button type="submit">Thêm Lớp</button>

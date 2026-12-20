@@ -217,7 +217,7 @@
                     <td><?php echo e($sv['ma_sv']); ?></td>
 
                     <td>
-                        <a href="index.php?page_layout=bangdiem&id=<?php echo $sv['id']; ?>&nguon=thongke&lop_id=<?php echo $lop_id; ?>&hoc_ky_id=<?php echo $hoc_ky_id; ?>">
+                        <a class="ho_ten" href="index.php?page_layout=bangdiem&id=<?php echo $sv['id']; ?>&nguon=thongke&lop_id=<?php echo $lop_id; ?>&hoc_ky_id=<?php echo $hoc_ky_id; ?>">
                             <?php echo e($sv['ho_ten']); ?>
                         </a>
                     </td>

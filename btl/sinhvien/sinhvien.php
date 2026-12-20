@@ -20,7 +20,7 @@
             FROM sinh_vien sv
             JOIN lop l ON sv.lop_id = l.id
             
-            ORDER BY sv.ma_sv";
+           ORDER BY sv.id ASC";
 
     $result = mysqli_query($conn, $sql);
     ?>

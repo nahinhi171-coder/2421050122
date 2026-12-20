@@ -13,7 +13,8 @@
      $sql = "SELECT gv.*, k.ten_khoa,
              (SELECT COUNT(*) FROM lop_hoc_phan WHERE giang_vien_id = gv.id) AS so_lop_hoc_phan
              FROM giang_vien gv
-             LEFT JOIN khoa k ON gv.khoa_id = k.id";
+             LEFT JOIN khoa k ON gv.khoa_id = k.id
+             ORDER BY gv.id ASC";
      $result = mysqli_query($conn, $sql);
      ?>
     

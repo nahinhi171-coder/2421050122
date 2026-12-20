@@ -78,7 +78,7 @@ if ($hk_moi) {
         
  <div class="sinh-vien">
    <table>
-    <div class="card-header"><i class="bi bi-trophy"></i> Top 5 sinh viên có điểm TB cao nhất</div>
+    <div class="card-header" style="color: red;font-size: 22px; font-style: italic;"><i class="bi bi-trophy" ></i> Top 5 sinh viên có điểm TB cao nhất</div>
     <tr>
         <th>STT</th>
         <th>Sinh Viên</th>
@@ -88,7 +88,7 @@ if ($hk_moi) {
      <?php foreach ($top_sv as $i => $sv) { ?>
        <tr>
         <td><?php echo $i + 1; ?></td>
-        <td><a href="index.php?page_layout=bangdiem&id=<?php echo $sv['id']; ?>"><?php echo e($sv['ho_ten']); ?></a></td>
+        <td><a class="ho_ten"href="index.php?page_layout=bangdiem&id=<?php echo $sv['id']; ?>"><?php echo e($sv['ho_ten']); ?></a></td>
         <td><?php echo e($sv['ma_lop']); ?></td>
         <td><?php echo number_format($sv['gpa'], 2); ?></td>
        </tr>

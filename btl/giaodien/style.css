@@ -80,6 +80,10 @@
     justify-content: space-between;
     align-items: center;
 }
+.ho_ten{
+    text-decoration:none;
+    color:black;
+}
 table{
     width:100%;
 }
@@ -97,11 +101,21 @@ tr,th,td{
 }
 
 .capnhat{
-    background-color:rgb(22, 139, 212);
-    color:white;
+    text-decoration: none;
+    background-color: rgb(22, 139, 212);
+    color: white;
+    padding: 2px 5px;
+    border-radius: 5px;
+    display: inline-block;
+    margin: 5px;
 }
+
 .xoa{
-    background-color:red;
+    text-decoration: none;
+    color: white;
+    background-color: red;
+    padding: 2px 5px;
+    border-radius: 5px;
 }
 .stat-box {
     border-radius: 8px;
